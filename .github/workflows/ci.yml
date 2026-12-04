@@ -22,7 +22,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # ubuntu-24.04, not ubuntu-latest: the 26.04 image has no Python 3.9
+        os: [ubuntu-24.04, macos-latest, windows-latest]
         python: ["3.9", "3.13"]
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +36,7 @@ jobs:
       - name: Test
         run: pytest -v
       - name: Type stubs match the module
-        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        if: matrix.os == 'ubuntu-24.04' && matrix.python == '3.13'
         run: |
           pip install mypy
           python -m mypy.stubtest foresight._foresight --ignore-disjoint-bases --allowlist stubtest-allowlist.txt
